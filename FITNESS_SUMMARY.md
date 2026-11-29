@@ -1,9 +1,12 @@
 # Fitness Summary — Stefanus Wong
-**Last updated:** 2026-11-29
+**Last updated:** 2026-11-30
 
 ---
 
 ## Current Status
+
+- **2026-11-30: 2–3×/week full-body plan drafted, parked until Tue 1 Dec** (his usage limit resets then). Draft in `FULL_BODY_PLAN.md`: A/B/C rotation (always the next letter, any weekday), loads from his P5 Wk6 log, weekly sets per muscle, and two app options (small: `full_a/b/c` session types plus a next-in-rotation "Today"; or a "Program" setting in the app redesign he wants). Not in the app yet.
+  - **Agenda for Tue 1 Dec:** (1) when 2–3×/week starts and for how long (Bangkok? Dec hold? January?); (2) which gym (FTL branch or hotel; a hotel needs a DB/cable version); (3) BKK flight dates and whether he trains 7–9 Dec (needed for the peak-week plan); (4) scope of the app redesign.
 
 - **2026-11-29: P5 Wk6 reviewed, P5 Wk7 (30 Nov – 5 Dec, `wk[19]`) prescribed. Last cut week.** Log backed up to `Fitness Log/stefanus-fitness-logs-2026-11-29.json`. Read all six PDFs first. All 46 rows resolve `wk[19]` with none carried (checked in preview).
   - **Weights (Notes app, AM):** 16–22 Nov avg **66.64** (Mon–Fri 66.26; Sat/Sun 67.2/68.0 = aunt dinners). 23–25 Nov: 67.65 · 66.60 · 66.45. **No weigh-ins 26–29 Nov** (at his sister's). Trend: ~66.2–66.5 since 2 Nov, i.e. **flat for four weeks**. Likely causes: aunt dinners out every night to 25 Nov, and quitting smoking (7 Nov; nicotine withdrawal lowers burn ~100–200 kcal/day and raises appetite). Lifts kept rising, so muscle is being kept. The 26 Nov rice check can't run as planned; it's now **Mon 30 Nov – Sat 5 Dec avg vs 16–20 Nov (66.3)**. 1 Dec (Emily metric) = the 7-day avg from Mon 30 Nov. Note: the `PHASE_PLAN` weight column was built on post-lunch scan weights, so it can't be compared with AM weigh-ins.
