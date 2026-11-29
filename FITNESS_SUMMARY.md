@@ -1,9 +1,18 @@
 # Fitness Summary — Stefanus Wong
-**Last updated:** 2026-11-22
+**Last updated:** 2026-11-29
 
 ---
 
 ## Current Status
+
+- **2026-11-29: P5 Wk6 reviewed, P5 Wk7 (30 Nov – 5 Dec, `wk[19]`) prescribed. Last cut week.** Log backed up to `Fitness Log/stefanus-fitness-logs-2026-11-29.json`. Read all six PDFs first. All 46 rows resolve `wk[19]` with none carried (checked in preview).
+  - **Weights (Notes app, AM):** 16–22 Nov avg **66.64** (Mon–Fri 66.26; Sat/Sun 67.2/68.0 = aunt dinners). 23–25 Nov: 67.65 · 66.60 · 66.45. **No weigh-ins 26–29 Nov** (at his sister's). Trend: ~66.2–66.5 since 2 Nov, i.e. **flat for four weeks**. Likely causes: aunt dinners out every night to 25 Nov, and quitting smoking (7 Nov; nicotine withdrawal lowers burn ~100–200 kcal/day and raises appetite). Lifts kept rising, so muscle is being kept. The 26 Nov rice check can't run as planned; it's now **Mon 30 Nov – Sat 5 Dec avg vs 16–20 Nov (66.3)**. 1 Dec (Emily metric) = the 7-day avg from Mon 30 Nov. Note: the `PHASE_PLAN` weight column was built on post-lunch scan weights, so it can't be compared with AM weigh-ins.
+  - **Asked him:** (1) menu or family food at his sister's 26–29 Nov; (2) BKK flight dates (out/back) and whether he trains 7–9 Dec; (3) is Fri-evening Hyrox now weekly, and Hyrox on Sat 5 Dec?
+  - **Wk6 hits:** Chest Press 72.5 ×8, Lat Pulldown 77.5 ×7, Bayesian 34 ×10, Fri Lat Pulldown/Low Row on the ask. Clean sweeps → Wk7 adds: **Leg Press 135, Hip Thrust 115, Seated Leg Curl 60, Abductor 80, Tue Low Row 72.5**. V-Squat: he skipped 115 and did 125 twice (7, 6); Wk7 = 105-110-120-125.
+  - **Pressing stalled (cut, week 6):** Incline 28 ×6 with form lost on rep 6; Shoulder Press 50 ×6 (ask 8) and Thu 47.5 ×6; laterals swung from rep 10; Pushdown back to 49.9 after he did 3 sets of dips first. Wk7 holds every press load, laterals count strict reps only, and **Dip is now a row (Mon after the pushdown, Thu after OH Ext): 2 × 12 slow, bodyweight** (the old Push Hypertrophy sheet had 2 × 12 slow). Core still runs 6 sets a day on Mon/Thu; notes repeat the 3-set cap.
+  - **Thu 26 – Sat 28 Nov at another gym** (near his sister's): different cables/machines (Thu laterals, OH Ext, Fri Cross-Body, Bayesian, Sat belt-squat "deficit sumo"), so those numbers aren't compared; Wk7 Thu–Sat repeat the Wk6 asks. Thu he skipped the DB Incline. Fri 27 Nov: morning Pull Hypertrophy + evening Hyrox 60 min (assisted pull-up 35 kg assist as warm-up; his note was cut off at 100 chars, and the old Pull Strength sheet shows "Assist Pull Up 35", so assist it is).
+  - **Plan fixes:** Bangkok row block → P5 Wk8 (10 Dec is Thu of Wk8). Peak note said "last heavy legs Fri 5 Dec" (5 Dec is a Saturday): now last heavy legs Wed 2 Dec, Sat 5 Dec moderate.
+  - **Open:** Wk8 (7–12 Dec) peak-week plan once he gives the BKK dates; carb-load 6–9 Dec is on the plan already.
 
 - **2026-11-22: P5 Wk5 reviewed, P5 Wk6 (23–28 Nov, `wk[18]`) prescribed.** Log backed up to `Fitness Log/stefanus-fitness-logs-2026-11-22.json`. Read all six PDFs first.
   - **My miss, he caught it:** P5 Wk5 (`wk[17]`, 16–21 Nov) was never prescribed, so his phone carried Wk4's numbers. Wk6 jumps straight to `wk[18]`; all 44 exercises resolve with no carry (checked in preview). **Prescribe every week, or he trains a repeat week.**
