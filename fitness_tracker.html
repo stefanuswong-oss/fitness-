@@ -7492,7 +7492,90 @@ function applyDataCorrections(sessions) {
     }
   });
 
-  return sessions;
+  return cleanSessions(sessions);
+}
+
+// ===== DATA CLEAN-UP (2026-12-05, redesign branch) =====
+// Runs on the in-memory copy every load. localStorage is never rewritten, so the raw
+// logs on his phone stay exactly as typed; the typed name is kept as ex.loggedName.
+// 1) one name per exercise  2) duplicate rows removed  3) week label from the date.
+const CANONICAL_NAMES = {
+  'DB Incline Press': ['db or machine incline press'],
+  'Machine Chest Press': ['chest press'],
+  'Machine Chest Press (light)': ['machine chest press or pec fly (light)'],
+  'Decline Machine Chest Press': ['iso-leverage decline', 'iso-leverage decline chest press', 'iso decline chest press', 'decline chest press'],
+  'Cable Chest Fly': ['cable chest fly (deep, stretch-focused)', 'cable fly', 'chest fly'],
+  'Hybrid Pectoral Fly': ['machine hybrid pectoral fly'],
+  'DB Lateral Raise': ['dumbell lateral raise', 'dumbbell lateral raise'],
+  'Tricep Cable Kickback': ['cable kickback (light)', 'cable triceps kickbacj', 'cable triceps kickback'],
+  'Machine Lat Pulldown': ['machine lat pulldown or assisted pull-up', 'machine lat pulldowna'],
+  'Assisted Pull-up': ['pull up', 'pull up (machine)', 'pull-up'],
+  'Cross-Body Lat Pulldown': ['jeff nippard-style cross-body lat pulldown', 'cable cross-body lat pulldown'],
+  'Chest-Supported Low Row': ['chest-supported / low row'],
+  'Cable Row': ['cable low row'],
+  'Cable Rear Delt / Face Pull': ['cable rear delt', 'face pull'],
+  'Rear Delt Row/Fly': ['rear delt row fly'],
+  'Reverse Fly (machine)': ['rear delt fly', 'reverse fly', 'rear delt machine (reverse pec fly)'],
+  'Hammer Cable Curl': ['cable hammer curl'],
+  'Hammer DB Curl': ['hammer or incline db curl'],
+  'Machine Hip Thrust': ['hip thrust', 'hip thrust or deficit sumo squat'],
+  'Seated Leg Curl': ['leg curl', 'seated or lying leg curl'],
+  'Hip Abductor': ['abductor', 'abductor or adductor'],
+  'Glute Kickback': ['glute kickback or hip abductor'],
+  'Standing Cable Crunch': ['standing cable crunch (superset)', 'superset standing cable crunch', 'standing cable abs crunch', 'core — standing cable crunch / leg raise'],
+  'Cable Abs Crunch': ['abs crunch', 'sit down cable crunch', 'core (cable crunch / hanging leg raise / ab wheel)'],
+  'Lying Leg Raise': ['hanging or lying leg raise', 'leg raise', 'lying raise abs', 'lying leg raise (superset)'],
+  'Obliques': ['oblique', 'obliques superset'],
+};
+let _canonMap = null;
+function canonicalExercise(name) {
+  const raw = String(name || '').trim();
+  const lower = raw.toLowerCase().replace(/\s+/g, ' ');
+  if (/^incline walk/.test(lower)) return 'Incline Walk';
+  if (/^hyrox/.test(lower)) return 'Hyrox';
+  if (/^stair stepper/.test(lower)) return 'Stair Stepper';
+  if (!_canonMap) {
+    _canonMap = {};
+    for (const [canon, vars] of Object.entries(CANONICAL_NAMES)) {
+      _canonMap[canon.toLowerCase()] = canon;
+      vars.forEach(v => { _canonMap[v] = canon; });
+    }
+  }
+  return _canonMap[lower] || raw;
+}
+// Minutes typed into cardio names ("Incline Walk (45 mins)") move into ex.minutes.
+function cardioMinutes(name) {
+  const m = /(\d+)\s*(min|minute|hour)/i.exec(name || '');
+  return m ? (/hour/i.test(m[2]) ? +m[1] * 60 : +m[1]) : null;
+}
+// Phase 4 Wk1 = Mon 27 Jul 2026; Wk13 onward is Phase 5 (Wk1 = Mon 19 Oct).
+function planWeekFromDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  const w = Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(2026, 6, 27)) / (7 * 864e5)) + 1;
+  if (w < 1) return null;
+  return w <= 12 ? { phase: 4, week: w } : { phase: 5, week: w - 12 };
+}
+function cleanSessions(sessions) {
+  return sessions.map(s => {
+    if (!String(s.id || '').startsWith('custom_') || !Array.isArray(s.exercises)) return s;
+    const out = { ...s };
+    const pw = s.logged_at && planWeekFromDate(s.logged_at);
+    if (pw && (pw.phase !== s.phase || pw.week !== s.week)) { out.loggedPW = `P${s.phase}W${s.week}`; out.phase = pw.phase; out.week = pw.week; }
+    const exs = s.exercises.map(e => {
+      const name = canonicalExercise(e.name);
+      const x = { ...e, name };
+      if (name !== e.name) x.loggedName = e.loggedName || e.name;
+      if (['Incline Walk', 'Hyrox', 'Stair Stepper'].includes(name)) x.minutes = cardioMinutes(e.name);
+      return x;
+    });
+    // Same exercise + same loads twice in one session = a double save. Keep the later row
+    // (the re-save is usually the corrected one). Cardio and bodyweight rows are left alone.
+    out.exercises = exs.filter((e, i) => {
+      if (!e.weight || /^[-0\s]*$/.test(e.weight) || e.minutes != null) return true;
+      return !exs.some((f, j) => j > i && f.name === e.name && f.weight === e.weight);
+    });
+    return out;
+  });
 }
 
 // ===== STATE =====
@@ -7580,6 +7663,8 @@ function getAnyExerciseVolume(exName, phaseFilter) {
 
 // ===== INIT =====
 function init() {
+  // Prescriptions use the same clean names, so new logs are saved clean.
+  Object.values(SUGGESTED_WORKOUTS).forEach(c => (c.exercises || []).forEach(e => { e.name = canonicalExercise(e.name); }));
   loadLocalSessions();
   setDefaultPhaseWeek();
   setDefaultSessionType();
@@ -8523,7 +8608,7 @@ function deleteExerciseFromSession(sessionId, idx) {
   const rawSession = saved.find(s => s.id === sessionId);
   if (!rawSession) { alert('Could not find this session in saved data.'); return; }
 
-  const rawIdx = rawSession.exercises.findIndex(e => e.name === ex.name && e.reps === ex.reps && e.weight === ex.weight);
+  const rawIdx = rawSession.exercises.findIndex(e => e.name === (ex.loggedName || ex.name) && e.reps === ex.reps && e.weight === ex.weight);
   if (rawIdx === -1) { alert('Could not find this exercise in the saved data — it may already be gone.'); return; }
   rawSession.exercises.splice(rawIdx, 1);
 
