@@ -1,6 +1,6 @@
-# Chest priority, from Thu 7 Jan 2027 (DRAFT, waiting on his OK)
+# Chest priority, from Thu 7 Jan 2027 (APPROVED 5 Dec 2026)
 
-Status: proposal, drafted 5 Dec 2026; Monday incline set to the Smith machine the same day (his pick: the plate-loaded incline is only at the Hyrox gym). Not in the app yet. Built from the current prescriptions in the app (P5 Wk7 numbers), his logs since 27 Jul, and `PUSH STRENGTH.pdf` / `PUSH HYPERTROPHY.pdf` (Phases 1–3).
+Status: proposal, drafted 5 Dec 2026; Monday incline set to the Smith machine the same day (his pick: the plate-loaded incline is only at the Hyrox gym). Approved the same day: 3 chest days a week, bulk decided when he's back, back left as is. In the app from plan week 24 (w/c 4 Jan 2027). Built from the current prescriptions in the app (P5 Wk7 numbers), his logs since 27 Jul, and `PUSH STRENGTH.pdf` / `PUSH HYPERTROPHY.pdf` (Phases 1–3).
 
 ## His brief (5 Dec)
 - Priority from 7 Jan: a bigger chest. Reference photos: a full, high chest with a sharp outer edge ("sharp side boobs").
@@ -29,11 +29,11 @@ Side delts and lats frame the chest, so those stay in the plan.
 - **Weekly chest:** about 18–20 hard sets, up from about 12–14.
 - **Rest between chest days:** 48 h or more.
 - **Progression:** same double progression as now. When every set hits the top of the range, add the smallest plate.
-- **Back:** at 29 sets it is over the 10–20 band. I'll propose a trim, for example Friday's Shrug, after I've read the pull PDFs. Nothing changes on pull days until then.
+- **Back:** stays as is (his call, 5 Dec), even though it is over the 10–20 band at about 29 sets.
 - **Week 1 (Thu 7 – Sat 9 Jan):** this is a comeback after Bangkok, so 2 sets per exercise at about 10% lighter. The full plan starts Mon 11 Jan.
 
 ## Food
-- **Lean bulk 11 Jan – end of Feb:** maintenance + about 200–250 kcal a day, protein 140 g or more.
+- **Decided when he's back (his call, 5 Dec):** look at his stomach and the first scan, then pick. Option 1, **lean bulk to end of Feb:** maintenance + about 200–250 kcal a day, protein 140 g or more.
   - Target gain: about 0.25 kg a week, so about 2 kg by March.
   - If his stomach is already flat when he's back, the bulk is the right call.
   - If he comes back softer, eat at maintenance for 2 weeks first.
@@ -48,8 +48,8 @@ Side delts and lats frame the chest, so those stay in the plan.
 4. **App:** the chest bar sits in the 10–20 band every week. The Progress tab shows it.
 5. **Photos:** the same pose and light as his reference photos on 7 Jan and 7 Mar.
 
-## Decisions for him
-1. ~~Monday incline option~~ decided 5 Dec: Smith machine.
-2. Approve the 3-day chest split above, or keep chest on 2 days with more sets each.
-3. Bulk from 11 Jan, or decide when he's back based on his stomach.
-4. OK for me to read the pull PDFs and propose a back trim?
+## Decisions (all 5 Dec)
+1. Monday incline: Smith machine.
+2. Chest 3 days a week: approved.
+3. Bulk or maintenance: decide when he's back (first week of January).
+4. Back: leave as is.

@@ -10494,7 +10494,10 @@ function daysSinceLastSession() {
   const before = customSessions().filter(s => s.logged_at < TODAY).map(s => s.logged_at).sort().pop();
   return before ? Math.round((dateFromIso(TODAY) - dateFromIso(before)) / 864e5) : 99;
 }
-function comebackDay() { return holidayOn() && daysSinceLastSession() >= 7; }
+// Comeback: first session after 7+ days off, and the whole first week back from Bangkok (Thu 7 – Sat 9 Jan 2027).
+const RETURN_WEEK = { from: '2027-01-07', to: '2027-01-09' };
+function comebackDay() { return daysSinceLastSession() >= 7 || (TODAY >= RETURN_WEEK.from && TODAY <= RETURN_WEEK.to); }
+const rLoad = kg => (kg < 30 ? Math.round(kg / 2) * 2 : r25(kg)); // light DBs and cables in 2 kg steps, plates in 2.5
 function splitTypeFor(iso) { const k = (dateFromIso(iso).getDay() + 6) % 7; return SPLIT_TYPES[k] || null; } // Sun → null
 
 // ----- prescriptions -----
@@ -10506,7 +10509,7 @@ function planFor(type) {
     return FULL_BODY[type].exercises.map(e => {
       const name = db && e.swap ? e.swap : e.name;
       let n = e.sets, loads = e.load.slice();
-      if (comeback) { n = Math.min(2, n); loads = loads.slice(0, n).map(kg => r25(kg * 0.9)); }
+      if (comeback) { n = Math.min(2, n); loads = loads.slice(0, n).map(kg => rLoad(kg * 0.9)); }
       const plan = Array.from({ length: n }, (_, i) => ({ kg: db && e.swap ? null : (loads[i] ?? null), reps: +e.reps, drop: (!comeback && e.drop && i === n - 1) ? (db ? null : e.drop) : undefined }));
       const loadTxt = db && e.swap ? 'pick a weight, 1–2 reps left' : (loads.length ? loads.slice(0, n).map(fmtKg).join('-') : 'bodyweight');
       return { name, plan, ss: e.ss || null, swappedFrom: name !== e.name ? e.name : null,
@@ -10516,14 +10519,20 @@ function planFor(type) {
   const c = SUGGESTED_WORKOUTS[type];
   if (!c) return [];
   const wk = planIdx(TODAY);
-  return (c.exercises || []).map(ex => {
+  const comeback = comebackDay();
+  const out = (c.exercises || []).map(ex => {
     const rx = resolveRx(ex, wk);
+    if (rx && (rx.skip || (rx.carried && rx.carriedFrom > wk))) return null; // dropped this week, or not started yet
     const sets = rx ? (buildSetList(rx.reps, rx.weight, ex.name) || []) : [];
-    const plan = sets.map(s => ({ kg: s.kg, reps: s.reps, drop: s.isDrop ? (s.dropKg?.[0] ?? null) : undefined }));
+    let plan = sets.map(s => ({ kg: s.kg, reps: s.reps, drop: s.isDrop ? (s.dropKg?.[0] ?? null) : undefined }));
+    if (comeback && plan.length) plan = plan.slice(0, 2).map(p => ({ kg: p.kg ? rLoad(p.kg * 0.9) : p.kg, reps: p.reps }));
+    if (comeback && plan.length) return { name: canonicalExercise(ex.name), plan, ss: null, note: ex.note || '', first: !!rx?.first,
+      rxText: `${plan.length} × ${plan.map(p => p.reps).join('/')} · ${plan.some(p => p.kg) ? plan.map(p => fmtKg(p.kg)).join('-') + ' kg' : (rx.pick ? 'pick a weight' : 'bodyweight')} · comeback` };
     const ss = /superset/i.test(ex.note || '') && /crunch|leg raise|oblique/i.test(ex.name) ? 'core' : null;
-    return { name: canonicalExercise(ex.name), plan, ss, note: ex.note || '',
-      rxText: rx ? `${compactReps(rx.reps)} reps · ${rx.weight ? rx.weight + ' kg' : 'bodyweight'}` : '' };
-  });
+    return { name: canonicalExercise(ex.name), plan, ss, note: ex.note || '', first: !!rx?.first,
+      rxText: !rx ? '' : !rx.reps ? 'after lifting, if there is time' : `${compactReps(rx.reps)} reps · ${rx.weight ? rx.weight + ' kg' : (rx.pick ? 'pick a weight' : 'bodyweight')}` };
+  }).filter(Boolean);
+  return [...out.filter(x => x.first), ...out.filter(x => !x.first)]; // chest-first days put the chest block on top
 }
 
 function lastTimeFor(name, beforeIso = TODAY) {
@@ -10599,7 +10608,7 @@ function renderToday() {
     <div class="eyebrow">${hol ? 'Holiday · next in A → B → C' : isRestDay ? 'Sunday · rest day' : esc(meta.day ? meta.day + ' · ' + pwLabel(TODAY) : pwLabel(TODAY))}</div>
     <div class="row between" style="margin-top:6px;align-items:flex-end">
       <div><div class="h2" style="font-size:28px">${esc(meta.label)}</div>
-      <div style="color:#B9BFB0;font-size:14px;margin-top:3px">${esc(fb ? fb.sub : (SUGGESTED_WORKOUTS[type]?.focus || '').split('.')[0])}</div></div>
+      <div style="color:#B9BFB0;font-size:14px;margin-top:3px">${esc(fb ? fb.sub : (planIdx(TODAY) >= CHEST_FROM_WEEK && SUGGESTED_WORKOUTS[type]?.focus2027) || (SUGGESTED_WORKOUTS[type]?.focus || '').split('.')[0])}</div></div>
       <div style="text-align:right"><div class="big num" style="color:var(--lime)">${doneCount}/${plan.length}</div><div style="color:#B9BFB0;font-size:12px">done · ${setCount} sets</div></div>
     </div>
   </div>`;
@@ -11091,9 +11100,68 @@ function importFile(ev) {
   rd.readAsText(file);
 }
 
+// =================== CHEST PRIORITY from Thu 7 Jan 2027 ===================
+// CHEST_PLAN_2027.md, approved 5 Dec 2026: chest 3×/week (Mon, Thu, Sat), done first, ~18–20 hard sets.
+// Plan week 24 = w/c Mon 4 Jan 2027; entries carry forward until new weeks are written.
+const CHEST_FROM_WEEK = 24;
+const CHEST_2027 = {
+  push_strength: {
+    focus2027: 'Chest priority: Smith incline first, then chest press and deep flies',
+    change: {
+      'DB or Machine Incline Press': { skip: true },            // Monday moves to the Smith machine
+      'Machine Chest Press': { reps: '1 x 10, 1 x 10, 1 x 9', weight: '60-65-72.5', first: true },
+      'Machine Shoulder Press': { reps: '1 x 10, 1 x 8', weight: '45-50' }, // 3 → 2 sets
+      'Dip': { skip: true },                                    // Dip lives on Thursday now
+    },
+    add: [
+      { name: 'Smith Machine Incline Press', before: 'Machine Chest Press', note: 'Bench ~30°. First session: build to a weight that leaves 2 reps in the tank on set 3 (Phases 1–3: 35–50 kg). Log plates only, not the bar.',
+        rx: { reps: '1 x 8, 1 x 8, 1 x 8', weight: '', pick: true, first: true } },
+      { name: 'Cable Chest Fly', after: 'Machine Chest Press', note: 'Deep stretch at the bottom.', rx: { reps: '1 x 15, 1 x 15', weight: '12.5-15', first: true } },
+    ],
+  },
+  push_hypertrophy: {
+    focus2027: 'Chest priority: incline, heavier decline, low-to-high fly, dips',
+    change: {
+      'DB Incline Press': { reps: '1 x 12, 1 x 12, 1 x 12', weight: '22-26-26', first: true },
+      'Iso-leverage Decline': { reps: '1 x 12, 1 x 12, 1 x 10', weight: '40-50-55', first: true }, // heavier: lower edge of the chest
+      'Machine Shoulder Press': { skip: true },                 // Monday has it
+      'Dip': { reps: '1 x 12, 1 x 12', weight: '', first: true },
+    },
+    add: [
+      { name: 'Low-to-High Cable Fly', after: 'Iso-leverage Decline', note: 'Upper chest. Pick a weight for 15 clean reps.', rx: { reps: '1 x 15, 1 x 15', weight: '', pick: true, first: true } },
+    ],
+  },
+  sat: {
+    focus2027: 'Chest first (real working weight), then legs and core',
+    change: { 'Machine Chest Press or Pec Fly (light)': { skip: true } },
+    add: [
+      { name: 'Machine Chest Press', at: 0, note: 'A real working weight now, not the light 20 kg.', rx: { reps: '1 x 15, 1 x 12, 1 x 12', weight: '50-55-55', first: true } },
+      { name: 'Hybrid Pectoral Fly', at: 1, note: 'One set to 15, then drop and go again.', rx: { reps: '1 x 15,12', weight: '20,15', first: true } },
+    ],
+  },
+};
+function applyChest2027() {
+  for (const [type, cfg] of Object.entries(CHEST_2027)) {
+    const c = SUGGESTED_WORKOUTS[type]; if (!c) continue;
+    c.focus2027 = cfg.focus2027;
+    for (const [name, rx] of Object.entries(cfg.change)) {
+      const ex = c.exercises.find(e => e.name === name);
+      if (ex) { ex.wk = ex.wk || {}; ex.wk[CHEST_FROM_WEEK] = rx; }
+    }
+    for (const a of cfg.add) {
+      const ex = { name: a.name, note: a.note, wk: { [CHEST_FROM_WEEK]: a.rx } };
+      let i = a.at ?? c.exercises.length;
+      if (a.before) i = c.exercises.findIndex(e => e.name === a.before);
+      if (a.after) i = c.exercises.findIndex(e => e.name === a.after) + 1;
+      c.exercises.splice(Math.max(0, i), 0, ex);
+    }
+  }
+}
+
 // =================== BOOT ===================
 function renderAll() { renderHeader(); renderToday(); renderLog(); renderProgress(); }
 window.addEventListener('DOMContentLoaded', () => {
+  applyChest2027();
   Object.values(SUGGESTED_WORKOUTS).forEach(c => (c.exercises || []).forEach(e => { e.name = canonicalExercise(e.name); }));
   loadLocalSessions();
   APP.log = newLog();
