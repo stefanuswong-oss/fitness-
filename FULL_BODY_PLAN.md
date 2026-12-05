@@ -1,6 +1,25 @@
-# Full-body plan, 2–3 sessions a week (DRAFT, 30 Nov 2026)
+# Full-body plan, 2–3 sessions a week (LIVE 7 Dec 2026 – 6 Jan 2027)
 
-Status: draft for Stefanus to review. Not in the app yet. Start date, gym and session length still to confirm.
+Status: **live as the travel plan** from Mon 7 Dec (fly to Bangkok) until he's back in Surabaya on Wed 6 Jan 2027. He trains "whenever I have access to a gym", so frequency is 0–3 a week and that's fine. Not in the app yet (see App placement). Drafted 30 Nov.
+
+## Travel rules (7 Dec – 6 Jan)
+- **Any gym, any day:** do the next letter in A → B → C. Write down which letter you did last.
+- **Unknown machines:** loads below are from the Surabaya FTL machines. In a new gym, pick a weight that leaves 1–2 reps in the tank on the last set. Don't chase numbers on a different machine.
+- **Gap of 7+ days:** first session back, do 2 sets per exercise instead of 3–4, about 10% lighter.
+- **Festival days (10 Dec and around it):** no gym needed. Walking all day counts as the conditioning.
+- **Minimum that keeps the muscle:** 2 full-body sessions a week, or even 1 heavy one, with protein every day.
+- **Hotel gym (dumbbells + one cable), swap list:**
+  | Plan exercise | Swap |
+  |---|---|
+  | V-Squat / Leg Press | DB goblet squat or Bulgarian split squat, 10–12 reps |
+  | Machine Hip Thrust | DB hip thrust on a bench, or DB Romanian deadlift |
+  | Seated Leg Curl | DB Romanian deadlift (slow lowering) |
+  | Leg Extension / Abductor | skip, or walking lunges |
+  | Machine Chest / Shoulder Press | DB flat press / DB seated shoulder press |
+  | Lat Pulldown / Cross-Body | cable pulldown, or pull-ups (band-assisted) |
+  | Chest-Supported Low Row | one-arm DB row, chest on incline bench |
+  | Reverse Fly / Rear Delt | DB rear-delt fly bent over |
+  | Cable work (laterals, curls, pushdown, OH ext) | same with dumbbells |
 
 Built from his own machines and current loads (P5 Wk6 log, 23–28 Nov), so the numbers carry over. Precedent: the Phase 3 "Full Body (no back) Saturday" in `LEGS + CORE : FULL BODY : HYROX.pdf`, an all-machine full-body day he already ran.
 
@@ -65,7 +84,8 @@ Today each session type in `SESSION_META` is tied to one weekday (Mon–Sat), an
 - **Small version (no redesign):** add `full_a` / `full_b` / `full_c` to `SESSION_META` and `SUGGESTED_WORKOUTS` (same `wk[]` format), and make "Today" suggest the next letter after the last logged full-body session. Exercise names stay identical, so history and sparklines carry on.
 - **Redesign version (later):** a "Program" setting (6-day split / Full body 2–3×) that switches the pills, the Today logic and the plan view. Scope it with the rest of the redesign.
 
-## Open questions
-1. When does 2–3×/week start, and for how long (Bangkok? December hold? From January)?
-2. Which gym: the usual FTL branch, or a hotel gym? A hotel gym needs a dumbbell-and-cable version.
-3. Bangkok flight dates and whether he trains 7–9 Dec (still needed for peak week).
+## Answered (5 Dec)
+1. Starts Mon 7 Dec, runs to Wed 6 Jan 2027 (away the whole time; back in Surabaya 6 Jan).
+2. Gym: whatever he can get to, intermittently. Hotel swap list above.
+3. Flies Mon 7 Dec. No weigh-ins while away (his call); protein every day.
+4. App: still open. The 6-day split resumes 6 Jan unless he chooses otherwise.
