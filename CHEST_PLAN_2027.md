@@ -1,0 +1,54 @@
+# Chest priority, from Thu 7 Jan 2027 (DRAFT, waiting on his OK)
+
+Status: proposal, drafted 5 Dec 2026. Not in the app yet. Built from the current prescriptions in the app (P5 Wk7 numbers), his logs since 27 Jul, and `PUSH STRENGTH.pdf` / `PUSH HYPERTROPHY.pdf` (Phases 1–3).
+
+## His brief (5 Dec)
+- Priority from 7 Jan: a bigger chest. Reference photos: a full, high chest with a sharp outer edge ("sharp side boobs").
+- Same Mon–Sat split, same Surabaya gym, no trips or events January–March, no shoulder, chest or elbow niggles.
+- Body: lean bulk after Bangkok (he usually comes back lighter), or maintenance if his stomach is flat by then.
+
+## What the data says
+- **Chest is the lagging lift.** Incline press has been stuck at 26–28 kg dumbbells since October (+2% since August). Chest press is +10%, while hips and legs are +14% to +22%.
+- **Chest gets fewer sets than back.** He actually logs about 12–14 hard chest sets a week, while back gets about 29. Thursday's fly or decline is often skipped, and Saturday's chest work is "light", 15–20 reps at 20 kg.
+- **Phases 1–3 (PDFs) had more chest variety.** Those phases used a plate-loaded incline at 70 kg × 8–10, a decline machine at 50–65 kg, and low-to-high flies. The machine incline is the obvious way to restart the stuck incline press.
+
+## What the photos need
+Both chests are big and full on top. The sharp outer edge mostly comes from low body fat: both men look about 10–12%, against his 15.6% on 5 Dec. So it takes two steps:
+1. **Build (Jan–Mar):** add chest muscle.
+2. **Reveal (from April, his call):** lose fat so the edge shows.
+
+Side delts and lats frame the chest, so those stay in the plan.
+
+## The plan: chest 3× a week, first in the session, about 18–20 hard sets
+| Day | Chest block (done first) | Changes elsewhere |
+|---|---|---|
+| **Mon · Push Strength** | Plate/Machine Incline Press 3 × 6–8 (start ~60–65 kg; replaces DB incline here) · Machine Chest Press 3 × 8–10 (60-65-72.5) · Cable Chest Fly, deep stretch, 2 × 12–15 (12.5-15) | Shoulder Press 3 → 2 sets; Dip moves off Monday |
+| **Thu · Push Hypertrophy** | DB Incline Press 3 × 10–12 (22-26-26) · Decline Machine Chest Press 3 × 10–12, heavier than now (lower edge of the chest) · Cable Fly low-to-high 2 × 15 (upper chest) · Dip, lean forward, 2 × max | Shoulder Press dropped on Thursday (Monday has it); laterals and OH extension stay |
+| **Sat · Legs + Core** | Machine Chest Press 3 × 12–15, a real working weight (~50–55, not 20) · Pec Fly 1 × 15 + drop | Light laterals stay; legs and core unchanged |
+
+- **Weekly chest:** about 18–20 hard sets, up from about 12–14.
+- **Rest between chest days:** 48 h or more.
+- **Progression:** same double progression as now. When every set hits the top of the range, add the smallest plate.
+- **Back:** at 29 sets it is over the 10–20 band. I'll propose a trim, for example Friday's Shrug, after I've read the pull PDFs. Nothing changes on pull days until then.
+- **Week 1 (Thu 7 – Sat 9 Jan):** this is a comeback after Bangkok, so 2 sets per exercise at about 10% lighter. The full plan starts Mon 11 Jan.
+
+## Food
+- **Lean bulk 11 Jan – end of Feb:** maintenance + about 200–250 kcal a day, protein 140 g or more.
+  - Target gain: about 0.25 kg a week, so about 2 kg by March.
+  - If his stomach is already flat when he's back, the bulk is the right call.
+  - If he comes back softer, eat at maintenance for 2 weeks first.
+- **Weigh-ins resume:** 3 mornings a week from 7 Jan.
+
+## How we'll know it's working (checks from outside, not opinions)
+1. **Tape:** chest at nipple line and waist at the navel, on 7 Jan, 7 Feb and 7 Mar. The goal is chest up and waist roughly flat.
+2. **Scans:** a body scan in the first week back, then around 6 Feb and 6 Mar. The goal is more torso muscle (26.5 kg on 5 Dec) and fat % up by no more than about 1 point.
+3. **Lifts:**
+   - Machine incline: +5 kg on the top set by the end of February.
+   - Chest press: 72.5 × 10.
+4. **App:** the chest bar sits in the 10–20 band every week. The Progress tab shows it.
+5. **Photos:** the same pose and light as his reference photos on 7 Jan and 7 Mar.
+
+## Decisions for him
+1. Approve the 3-day chest split above, or keep chest on 2 days with more sets each.
+2. Bulk from 11 Jan, or decide when he's back based on his stomach.
+3. OK for me to read the pull PDFs and propose a back trim?
