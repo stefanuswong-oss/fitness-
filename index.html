@@ -8590,8 +8590,7 @@ const PHASE_PLAN = {
     { label: 'HK — yacht 🛥',      date: '13–21 Oct', posture: 'hold',  muscle: '~55', fat: '11.2', weight: '69.1', bf: '~16%' },
     { label: 'Scan 31 Oct — ACTUAL', date: '31 Oct', posture: 'cut',   muscle: '55.1', fat: '10.7', weight: '68.9', bf: '15.5% (plan ~15.5%)' },
     { label: 'Scan 7 Nov — ACTUAL', date: '7 Nov', posture: 'cut', muscle: '54.2', fat: '10.9', weight: '68.2', bf: '16.0% (plan ~14.8%; weight on plan)' },
-    { label: 'AM weigh-in avg (scans stopped 14 Nov)', date: '1 Dec',   posture: 'cut',   muscle: '~55', fat: '8.6', weight: '66.5', bf: '~13%' },
-    { label: 'Cut ends',          date: 'Sat 5 Dec', posture: 'cut',   muscle: '~55', fat: '8.3', weight: '66.2', bf: '12.3–12.7%' },
+    { label: 'Scan 5 Dec — ACTUAL (cut ends)', date: 'Sat 5 Dec', posture: 'cut', muscle: '55.4', fat: '10.8', weight: '69.4', bf: '15.6% (plan 12.3–12.7%)' },
     { label: 'TOMORROWLAND 🎧',    date: '10 Dec',    posture: 'peak',  muscle: '~55.5', fat: '8.3', weight: '66.9', bf: '~12–12.5%' },
     { label: 'WHITE PARTY 🤍',     date: '31 Dec',    posture: 'hold',  muscle: '~55.5', fat: '8.5', weight: '67.1', bf: '~12.5%' }
   ],
@@ -8617,6 +8616,7 @@ const PHASE_PLAN = {
     'DONE Sat 10 Oct (after Sat Legs+Core, not Fri after an upper day): 68.9 kg · 16.0% · 11.0 kg fat. Muscle −1 kg vs 16 Sep is mostly water (first scan after Ipamorelin ended; every main lift went up). Fat mass has risen 4 scans running.',
     'DONE Sat 31 Oct (after Sat Legs+Core + 45 min Hyrox, same state as 10 Oct): 68.9 kg · 15.5% · 10.7 kg fat · WHR 0.93. Fat −0.3 kg, the first drop since 30 Jul, and right on the re-projected line. Replaces the optional 9 Nov scan.',
     'DONE Sat 7 Nov (after Sat Legs+Core + 45 min Hyrox, same state): 68.2 kg · 16.0% · 10.9 kg fat · WHR 0.98 · BCM 6104. Weight −0.7 kg and exactly on the projection line, but BIA put the loss on lean/water (−0.9 kg, BCM −219) and read fat +0.2 (inside BIA noise). Heavy cardio week (stair 40, walks 22/47, Hyrox 45) = glycogen/water down. Judge by the 7-day AM weigh-in average, not this scan.',
+    'DONE Sat 5 Dec (his call; after 60 min Hyrox + light chest, last Surabaya gym day): 69.4 kg · 15.6% · 10.8 kg fat · WHR 0.97. vs 7 Nov: fat −0.1, lean +1.0 kg (every segment up), BCM −709 (noise; contradicts the rest). November recomped rather than cut: fat held, muscle and every main lift went up.',
     'STOPPED 14 Nov (his call): no more FitScans this cut. Post-lunch BIA swings ±1 kg and read against him two scans running. Steer by the 7-day fasted AM weigh-in average, lifts and the mirror. Mon 1 Dec check = the weigh-in average, not a scan.'
   ],
   nutrition: {
@@ -10532,6 +10532,21 @@ const BODY_BASELINE = [
       rArm: { m: 3.3, f: 0.6 }, lArm: { m: 3.2, f: 0.6 },
       torso: { m: 26.1, f: 5.8 },
       rLeg: { m: 8.3, f: 1.7 }, lLeg: { m: 8.4, f: 1.7 }
+    }
+  },
+  {
+    // Sat 5 Dec after 60 min Hyrox + light chest (bench, dips, fly). Last Surabaya gym day, last
+    // cut day. vs 7 Nov: weight +1.2, fat −0.1, lean +1.0 across segments. BCM −709 contradicts
+    // every other lean number: treat as BIA noise. Taken on his own call (scans stopped 14 Nov).
+    id: 'scan_2026_12_05',
+    date: '2026-12-05',
+    label: 'P5 Wk7 — cut ends',
+    weight: 69.4, fat: 15.6, muscle: 79.8, bodyAge: 48,
+    visceral: 5, bmi: 25.5, whr: 0.97, bmr: 1578, bcm: 5395,
+    segments: {
+      rArm: { m: 3.4, f: 0.6 }, lArm: { m: 3.3, f: 0.6 },
+      torso: { m: 26.5, f: 5.8 },
+      rLeg: { m: 8.5, f: 1.6 }, lLeg: { m: 8.6, f: 1.7 }
     }
   }
 ];

@@ -1,9 +1,16 @@
 # Fitness Summary — Stefanus Wong
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-05
 
 ---
 
 ## Current Status
+
+- **2026-12-05: P5 Wk7 reviewed + scan. Cut ends; last day at the Surabaya gym.** Log backed up to `Fitness Log/stefanus-fitness-logs-2026-12-05.json`, scan image in `Body Scan Log/2026-12-05_fitscan.png`, scan added to `BODY_BASELINE`, checkpoints and scans list (replaces the projected 1 Dec / 5 Dec rows). He worked from his phone this session.
+  - **Scan Sat 5 Dec** (his own call; after 60 min Hyrox + light chest): 69.4 kg · 15.6% (10.8 kg fat) · 79.8% muscle (~55.4 kg) · BCM 5395 · visceral 5 · WHR 0.97 · BMR 1578 · body age 48. Segments: arms 3.4/3.3 m, 0.6/0.6 f · torso 26.5 m / 5.8 f · legs 8.5/8.6 m, 1.6/1.7 f.
+  - **Read:** vs 7 Nov, fat −0.1 kg and lean +1.0 kg (every segment up). Since 10 Oct: fat 11.0 → 10.8, muscle 54.8 → 55.4. **The cut became a recomp: fat held, muscle and lifts rose.** The 12–12.5% peak target was missed (15.6%). BCM −709 contradicts every other lean number; treat as BIA noise. Weight +1.2 is post-lunch BIA; don't compare with AM weigh-ins.
+  - **Wk7 lifts, best week of the cut:** V-Squat 125 × 8,8,8,8 (Wk6 7,6) · Lat Pulldown 77.5 × 8 all four sets · Fri Pulldown 70 × 12 all four · Bayesian 34 × 12,12,12 · Lateral 20.6 × 15 strict all sets · Pushdown 52.4 × 12,12,10 (off the 49.9 stall) · Shoulder Press 50 × 7 (Mon), 47.5 × 9 (Thu) · Leg Press 135 × 8 · Hip Thrust 115 × 8 · OH Ext 40.8 × 11. Incline held 28 × 6. Swaps: Mon Decline Chest Press (40-50-60) instead of Machine Chest Press; Thu laterals strapless at 9.1–13.6 × 20; assisted pull-ups (35 kg assist) added Tue/Fri. Wed stopped after Leg Curl (no Leg Ext/Abductor). Sat = Hyrox + bench 25-30-30 × 20, dips, fly.
+  - **Missing:** AM weigh-ins 30 Nov – 5 Dec (needed for the Emily metric and the rice check).
+  - **Open, needs his calendar:** BKK flight out/back, whether he trains in BKK and where, what happens 10–31 Dec (home or away), and when the January build starts. P5 Wk8 (`wk[20]`, from Mon 7 Dec) is not prescribed until these are known. Carb-load 6–9 Dec stays as planned (+100–150 g/day). Full-body plan (`FULL_BODY_PLAN.md`) still parked; it fits the 10–31 Dec hold if he trains 2–3×/week.
 
 - **2026-11-30: 2–3×/week full-body plan drafted, parked until Tue 1 Dec** (his usage limit resets then). Draft in `FULL_BODY_PLAN.md`: A/B/C rotation (always the next letter, any weekday), loads from his P5 Wk6 log, weekly sets per muscle, and two app options (small: `full_a/b/c` session types plus a next-in-rotation "Today"; or a "Program" setting in the app redesign he wants). Not in the app yet.
   - **Agenda for Tue 1 Dec:** (1) when 2–3×/week starts and for how long (Bangkok? Dec hold? January?); (2) which gym (FTL branch or hotel; a hotel needs a DB/cable version); (3) BKK flight dates and whether he trains 7–9 Dec (needed for the peak-week plan); (4) scope of the app redesign.
