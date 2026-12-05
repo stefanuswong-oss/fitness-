@@ -1,6 +1,6 @@
 # Chest priority, from Thu 7 Jan 2027 (DRAFT, waiting on his OK)
 
-Status: proposal, drafted 5 Dec 2026. Not in the app yet. Built from the current prescriptions in the app (P5 Wk7 numbers), his logs since 27 Jul, and `PUSH STRENGTH.pdf` / `PUSH HYPERTROPHY.pdf` (Phases 1–3).
+Status: proposal, drafted 5 Dec 2026; Monday incline set to the Smith machine the same day (his pick: the plate-loaded incline is only at the Hyrox gym). Not in the app yet. Built from the current prescriptions in the app (P5 Wk7 numbers), his logs since 27 Jul, and `PUSH STRENGTH.pdf` / `PUSH HYPERTROPHY.pdf` (Phases 1–3).
 
 ## His brief (5 Dec)
 - Priority from 7 Jan: a bigger chest. Reference photos: a full, high chest with a sharp outer edge ("sharp side boobs").
@@ -10,7 +10,7 @@ Status: proposal, drafted 5 Dec 2026. Not in the app yet. Built from the current
 ## What the data says
 - **Chest is the lagging lift.** Incline press has been stuck at 26–28 kg dumbbells since October (+2% since August). Chest press is +10%, while hips and legs are +14% to +22%.
 - **Chest gets fewer sets than back.** He actually logs about 12–14 hard chest sets a week, while back gets about 29. Thursday's fly or decline is often skipped, and Saturday's chest work is "light", 15–20 reps at 20 kg.
-- **Phases 1–3 (PDFs) had more chest variety.** Those phases used a plate-loaded incline at 70 kg × 8–10, a decline machine at 50–65 kg, and low-to-high flies. The machine incline is the obvious way to restart the stuck incline press.
+- **Phases 1–3 (PDFs) had more chest variety.** Those phases used a plate-loaded incline at 70 kg × 8–10, a decline machine at 50–65 kg, and low-to-high flies. A fixed-path press is the obvious way to restart the stuck incline press. The plate-loaded incline is only at the Hyrox gym, so his usual gym's Smith machine takes its place (he ran Incline Smith Press at 35–50 kg in Phases 1–3).
 
 ## What the photos need
 Both chests are big and full on top. The sharp outer edge mostly comes from low body fat: both men look about 10–12%, against his 15.6% on 5 Dec. So it takes two steps:
@@ -22,7 +22,7 @@ Side delts and lats frame the chest, so those stay in the plan.
 ## The plan: chest 3× a week, first in the session, about 18–20 hard sets
 | Day | Chest block (done first) | Changes elsewhere |
 |---|---|---|
-| **Mon · Push Strength** | Plate/Machine Incline Press 3 × 6–8 (start ~60–65 kg; replaces DB incline here) · Machine Chest Press 3 × 8–10 (60-65-72.5) · Cable Chest Fly, deep stretch, 2 × 12–15 (12.5-15) | Shoulder Press 3 → 2 sets; Dip moves off Monday |
+| **Mon · Push Strength** | Smith Machine Incline Press, bench ~30°, 3 × 6–8 (first session: build to a weight that leaves 2 reps in the tank on set 3; Phases 1–3 were 35–50 kg. Log the plates only, not the bar, the same way every time. Replaces DB incline on Monday) · Machine Chest Press 3 × 8–10 (60-65-72.5) · Cable Chest Fly, deep stretch, 2 × 12–15 (12.5-15) | Shoulder Press 3 → 2 sets; Dip moves off Monday |
 | **Thu · Push Hypertrophy** | DB Incline Press 3 × 10–12 (22-26-26) · Decline Machine Chest Press 3 × 10–12, heavier than now (lower edge of the chest) · Cable Fly low-to-high 2 × 15 (upper chest) · Dip, lean forward, 2 × max | Shoulder Press dropped on Thursday (Monday has it); laterals and OH extension stay |
 | **Sat · Legs + Core** | Machine Chest Press 3 × 12–15, a real working weight (~50–55, not 20) · Pec Fly 1 × 15 + drop | Light laterals stay; legs and core unchanged |
 
@@ -43,12 +43,13 @@ Side delts and lats frame the chest, so those stay in the plan.
 1. **Tape:** chest at nipple line and waist at the navel, on 7 Jan, 7 Feb and 7 Mar. The goal is chest up and waist roughly flat.
 2. **Scans:** a body scan in the first week back, then around 6 Feb and 6 Mar. The goal is more torso muscle (26.5 kg on 5 Dec) and fat % up by no more than about 1 point.
 3. **Lifts:**
-   - Machine incline: +5 kg on the top set by the end of February.
+   - Smith incline: +5 kg on the top set by the end of February (against the first session in January).
    - Chest press: 72.5 × 10.
 4. **App:** the chest bar sits in the 10–20 band every week. The Progress tab shows it.
 5. **Photos:** the same pose and light as his reference photos on 7 Jan and 7 Mar.
 
 ## Decisions for him
-1. Approve the 3-day chest split above, or keep chest on 2 days with more sets each.
-2. Bulk from 11 Jan, or decide when he's back based on his stomach.
-3. OK for me to read the pull PDFs and propose a back trim?
+1. ~~Monday incline option~~ decided 5 Dec: Smith machine.
+2. Approve the 3-day chest split above, or keep chest on 2 days with more sets each.
+3. Bulk from 11 Jan, or decide when he's back based on his stomach.
+4. OK for me to read the pull PDFs and propose a back trim?
